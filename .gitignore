@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+*private*
+*.local*
+playwright-report/
+test-results/
+.codebase-memory/
