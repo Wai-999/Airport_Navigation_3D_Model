@@ -1,0 +1,254 @@
+.action .photoTeaser,
+.photoTeaser {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  width: 100%;
+  height: clamp(78px, 11vh, 126px);
+  background: #243a58;
+  color: white;
+  isolation: isolate;
+}
+.photoTeaser img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.photoTeaser span,
+.photoFrame span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #081d3fcd;
+  color: white;
+  font-size: 11px;
+}
+.photoTeaser.mini {
+  height: 57px;
+  width: 76px;
+  flex-shrink: 0;
+}
+.photoTeaser.mini span {
+  bottom: 4px;
+  left: 4px;
+  padding: 4px;
+}
+.mobileAdvice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 9px 0 11px;
+}
+.mobileAdvice p {
+  margin: 0;
+}
+dialog.photoDialog {
+  width: min(622px, calc(100vw - 22px));
+}
+.photoGuide {
+  display: grid;
+  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.photoGuide .options img {
+  width: 67px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.photoGuide .options button {
+  padding: 8px;
+}
+.photoTop,
+.photoActions,
+.liveResources div,
+.liveCompare,
+.confirmed,
+.findSign b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.photoActions > * {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px;
+}
+.photoTop {
+  justify-content: space-between;
+  font-size: 15px;
+}
+.photoTop small {
+  text-align: right;
+}
+.photoFrame {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  background: #0b1930;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.photoFrame img {
+  display: block;
+  width: 100%;
+  max-height: clamp(190px, 34vh, 340px);
+  object-fit: contain;
+}
+.photoFrame span {
+  bottom: 8px;
+  left: auto;
+  right: 8px;
+  padding: 7px;
+}
+.photoFrame.bigPhoto {
+  display: block;
+  overflow: auto;
+  cursor: zoom-out;
+  max-height: 54dvh;
+  border-radius: 8px;
+}
+.photoFrame.bigPhoto img {
+  width: auto;
+  max-height: none;
+  min-width: 115%;
+}
+.pictureInfo {
+  margin-top: -4px;
+}
+.pictureInfo p,
+.liveResources p,
+.findSign p {
+  font-size: 13px;
+}
+.pictureInfo details,
+.pictureInfo summary {
+  font-size: 11px;
+  color: #5d708d;
+  overflow-wrap: anywhere;
+}
+.pictureInfo summary {
+  cursor: pointer;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.findSign {
+  background: #eff5ff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.findSign b {
+  color: #194ed2;
+}
+.liveResources {
+  display: grid;
+  gap: 8px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.liveResources div {
+  gap: 18px;
+}
+.liveResources a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.photoGuide .confirmed {
+  color: #086c52;
+  font-size: 13px;
+}
+.liveCompare {
+  flex-wrap: wrap;
+}
+.liveCompare video {
+  width: 100%;
+  max-height: 200px;
+  background: #213551;
+  border-radius: 10px;
+}
+.liveCompare small {
+  flex: 1;
+  min-width: 150px;
+  font-size: 11px;
+}
+@media (max-height: 820px) and (min-width: 861px) {
+  .action .photoTeaser {
+    height: 69px;
+  }
+}
+@media (max-height: 540px) and (max-width: 860px) {
+  .mobileAdvice {
+    flex-direction: column;
+    align-items: start;
+    overflow: auto;
+  }
+  .mobileAdvice p {
+    overflow: visible;
+  }
+  .photoTeaser.mini {
+    width: 100%;
+    height: 52px;
+  }
+}
+@media (max-width: 410px) {
+  .photoGuide {
+    gap: 10px;
+  }
+  .photoActions button {
+    font-size: 12px;
+  }
+  .photoTop {
+    font-size: 13px;
+  }
+  .photoTop small {
+    font-size: 10px;
+  }
+  .photoGuide .subbtn {
+    white-space: normal;
+  }
+}
+.checkedAt {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 10px;
+  color: #086048;
+  margin-right: 9px;
+}
+.panel .photoTeaser {
+  height: 144px;
+}
+@media (max-height: 710px) and (min-width: 861px) {
+  .action .photoTeaser {
+    height: 51px;
+  }
+  .steps .action {
+    padding-bottom: 6px;
+  }
+  .steps .action button {
+    margin-top: 7px;
+  }
+  .steps li > button {
+    min-height: 38px;
+  }
+  .steps li:not(:last-child):before {
+    top: 32px;
+    bottom: -18px;
+  }
+}

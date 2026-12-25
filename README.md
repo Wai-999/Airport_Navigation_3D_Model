@@ -34,3 +34,19 @@ Open [the local production preview](http://localhost:4174/Airport_Navigation_3D_
 ## Publish
 
 Enable GitHub Actions as the Pages source. A push to main or a manual run of [Publish Airpath](.github/workflows/pages.yml) tests and builds the application, then uploads only dist to GitHub Pages. The base path in vite.config.js must match the project name including case. Keep index, assets, manifest and worker in the same project scope. Use the workflow's deployment URL to check all view modes and reload offline. To roll back, revert the relevant commit on main and let the workflow publish the verified build again.
+
+## Browser checks
+
+With the production preview running, run `npx playwright install chromium` and then `node tests/smoke.mjs`. To check another deployment, set `PREVIEW_URL` to its full URL including the project path and trailing slash. The test loads a fictional profile in a temporary browser context and simulates an offline reload.
+
+[See the test scope and known gaps](QA.md). Open **Step details → Practice this step** to try a decision in the guide. The departure board exercise and bag handoff use fictional examples even if you have imported a real trip.
+
+## Photo guidance on site
+
+Tap the picture in the active step to open **Photo guide**. Compare its caption with the current overhead sign, floor and flight display. Select **I’m here** only after confirming the location yourself. The guide records the confirmation time in the airport’s timezone for this session, shows your next task, and stays in photo mode when you move forward. Choose **Doesn’t match** to find a different step by sign, or ask staff.
+
+Each of the 24 stops has a [credited reference photograph](PHOTOS.md). Fourteen show the relevant area and ten show a related view. Dates range from 2007 to 2026. Ignore old assignments, airline locations and procedures in the pictures. The live preview on the entrance and onward transport steps is optional. It uses the device camera only on request. Aim at signs in permitted public spaces while stationary. The app does not store video, upload frames or perform visual localization.
+
+For current indoor directions, use [Incheon Airport+](https://www.airport.kr/ap_en/6636/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYXBfZW4lMkY5MzclMkYxMzgyMTclMkZhcnRjbFZpZXcuZG8lM0Y%3D) or [SAWASDEE by AOT](https://suvarnabhumi.airportthai.co.th/service/transportation/detail/1295). These services are separate from the practice model. Their availability and route guidance depend on the airport and your device.
+
+Run `node tests/photos.mjs` with the same preview settings as the other browser checks. It uses a synthetic camera and no physical camera.
